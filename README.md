@@ -37,7 +37,7 @@ you bring the transcription, it does the caption formatting.
 Most caption tools either charge a subscription, need an account, or
 only export plain subtitles with no word timing. This package does one
 job: word-level karaoke captions for short-form video, in five styles
-— `pop`, `karaoke`, `hormozi`, `clean`, and `dead-deeds` — with
+— `pop`, `karaoke`, `hormozi`, `clean`, `dead-deeds`, and `neon` — with
 nothing to install beyond Python itself and nothing phoning home.
 
 ## Install
@@ -84,6 +84,7 @@ reel-captions-ass words.json --style hormozi --out out/ --burn video.mp4
 | `hormozi` | Huge bold white, black outline. Maximum punch |
 | `clean` | Small white, no highlight. Calm and unobtrusive |
 | `dead-deeds` | Short phrases, no karaoke highlight. On-screen text only, not a transcript |
+| `neon` | Bold white captions with a bright green highlight on the spoken word |
 
 Words are grouped 3 per caption event by default (`words_per_line=3`);
 a word ending in `. , ! ? ;` closes the line early, at a natural breath.
