@@ -111,8 +111,8 @@ list, or `[]` to skip the phrase check.
 
 ## Edit presets
 
-`EDIT_PRESETS` in `reel_captions_ass.styles` holds four whole-edit
-presets — phonk, cinematic, clean, hype — each with fonts, colours,
+`EDIT_PRESETS` in `reel_captions_ass.styles` holds whole-edit presets
+for phonk, cinematic, clean, hype, and documentary, each with fonts, colours,
 caption style, transitions, pacing and music mood. They are reference
 presets for an edit, not needed to generate captions.
 

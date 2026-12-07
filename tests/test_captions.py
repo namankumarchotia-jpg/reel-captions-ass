@@ -12,6 +12,7 @@ from pathlib import Path
 import pytest
 
 from reel_captions_ass import (
+    EDIT_PRESETS,
     build_ass,
     build_srt,
     check_caption,
@@ -40,6 +41,13 @@ def test_list_styles():
     assert list_styles() == ["pop", "karaoke", "hormozi", "clean", "dead-deeds"]
     assert describe_style("pop").startswith("Big white")
     assert describe_style("nope") is None
+
+
+def test_edit_presets_use_known_caption_styles():
+    caption_styles = list_styles()
+    for name, preset in EDIT_PRESETS.items():
+        assert preset["caption_style"] in caption_styles, name
+    assert EDIT_PRESETS["documentary"]["caption_style"] == "clean"
 
 
 def test_fmt():

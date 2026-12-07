@@ -66,6 +66,17 @@ EDIT_PRESETS = {
         "music_bpm": [120, 140],
         "description": "Maximum energy. Huge captions, cuts on every "
                        "beat, flashes on the hits."},
+    "documentary": {
+        "name": "Documentary",
+        "fonts": {"heading": "DejaVu Serif", "body": "DejaVu Sans"},
+        "colours": {"text": "#E8E4DB", "highlight": "#D1C4A8",
+                    "background": "#252824", "accent": "#839183"},
+        "caption_style": "clean", "transitions": ["cut", "crossfade"],
+        "pacing": "slow, hold on the subject",
+        "music_mood": "quiet, reflective, understated",
+        "music_bpm": [60, 85],
+        "description": "Serif headings and muted colours. Give interviews "
+                       "and observational shots room to breathe."},
 }
 
 
