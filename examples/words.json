@@ -1,0 +1,14 @@
+[
+  {"word": "Watch", "start": 0.00, "end": 0.30},
+  {"word": "the", "start": 0.30, "end": 0.45},
+  {"word": "tide", "start": 0.45, "end": 0.80},
+  {"word": "roll", "start": 0.80, "end": 1.05},
+  {"word": "in.", "start": 1.05, "end": 1.30},
+  {"word": "Then", "start": 1.65, "end": 1.90},
+  {"word": "follow", "start": 1.90, "end": 2.25},
+  {"word": "the", "start": 2.25, "end": 2.40},
+  {"word": "footprints", "start": 2.40, "end": 3.05},
+  {"word": "along", "start": 3.05, "end": 3.35},
+  {"word": "the", "start": 3.35, "end": 3.50},
+  {"word": "shore.", "start": 3.50, "end": 4.10}
+]

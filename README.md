@@ -32,10 +32,16 @@ srt = build_srt(words)                # plain .srt text
 write_captions(words, "out/", style="pop")  # writes out/captions.ass + .srt
 ```
 
-Or from the command line, with a JSON file of word timestamps:
+From the repository root, try the CLI with the [sample timestamps](examples/words.json).
 
 ```bash
-reel-captions-ass words.json --style pop --out out/
+reel-captions-ass examples/words.json --style pop --out out/
+```
+
+This writes `out/captions.ass` and `out/captions.srt`. To burn captions into
+your own video, use its word timestamps and pass the video with `--burn`.
+
+```bash
 reel-captions-ass words.json --style hormozi --out out/ --burn video.mp4
 ```
 

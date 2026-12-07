@@ -7,6 +7,7 @@ ASS output on purpose, regenerate them with:
 and review the diff before committing.
 """
 
+import json
 from pathlib import Path
 
 import pytest
@@ -20,6 +21,7 @@ from reel_captions_ass import (
     list_styles,
     write_captions,
 )
+from reel_captions_ass.__main__ import main
 from reel_captions_ass.captions import _esc, _fmt, _fmt_srt
 
 SAMPLE = [
@@ -107,6 +109,17 @@ def test_write_captions(tmp_path):
     assert result["events"] == 3
     assert Path(result["ass_path"]).read_text().startswith("[Script Info]")
     assert Path(result["srt_path"]).read_text().startswith("1\n")
+
+
+def test_cli_with_example_words(tmp_path):
+    sample = Path(__file__).resolve().parents[1] / "examples" / "words.json"
+    assert main([str(sample), "--style", "pop", "--out", str(tmp_path)]) == 0
+
+    words = json.loads(sample.read_text(encoding="utf-8"))
+    cues = (tmp_path / "captions.srt").read_text(encoding="utf-8").strip().split("\n\n")
+    assert " ".join(cue.splitlines()[2] for cue in cues) == " ".join(w["word"] for w in words)
+    ass = (tmp_path / "captions.ass").read_text(encoding="utf-8")
+    assert sum(line.startswith("Dialogue:") for line in ass.splitlines()) == len(cues)
 
 
 @pytest.mark.parametrize("style", list_styles())
