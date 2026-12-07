@@ -75,6 +75,15 @@ reel-captions-ass words.json --out out/ --quiet  # write files without success m
 reel-captions-ass words.json --style hormozi --out out/ --burn video.mp4
 ```
 
+### Set the number of words per caption
+
+Use `--words-per-line 5` to group up to five words in each ASS or SRT caption
+event. Punctuation can end an event sooner. The default is three words.
+
+```bash
+reel-captions-ass words.json --style pop --out out/ --words-per-line 5
+```
+
 ## Styles
 
 | Style | Look |
