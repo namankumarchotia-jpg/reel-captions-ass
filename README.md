@@ -18,6 +18,9 @@ karaoke `.ass` file with per-word timing, and a plain `.srt` file for
 platforms and editors that only take SRT. You can also burn captions
 into a video with ffmpeg, using the `--burn` flag on the command line.
 
+The `.srt` file preserves braces and backslashes in the original word text.
+The `.ass` renderer removes these characters from word text for its subtitle syntax.
+
 It is a subtitle generator for short-form video, not a transcriber:
 you bring the transcription, it does the caption formatting.
 
