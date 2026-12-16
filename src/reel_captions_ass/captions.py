@@ -46,21 +46,22 @@ def list_styles():
     return list(STYLES)
 
 
+def _time_parts(t, units_per_second):
+    # Round once before splitting so a full fraction carries into the next second.
+    total = round(max(0.0, t) * units_per_second)
+    seconds, fraction = divmod(total, units_per_second)
+    minutes, seconds = divmod(seconds, 60)
+    hours, minutes = divmod(minutes, 60)
+    return hours, minutes, seconds, fraction
+
+
 def _fmt(t):
-    t = max(0.0, t)
-    h = int(t // 3600)
-    m = int((t % 3600) // 60)
-    s = int(t % 60)
-    cs = int(round((t - int(t)) * 100))
+    h, m, s, cs = _time_parts(t, 100)
     return f"{h}:{m:02d}:{s:02d}.{cs:02d}"
 
 
 def _fmt_srt(t):
-    t = max(0.0, t)
-    h = int(t // 3600)
-    m = int((t % 3600) // 60)
-    s = int(t % 60)
-    ms = int(round((t - int(t)) * 1000))
+    h, m, s, ms = _time_parts(t, 1000)
     return f"{h:02d}:{m:02d}:{s:02d},{ms:03d}"
 
 

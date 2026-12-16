@@ -51,6 +51,25 @@ def test_fmt():
     assert _fmt_srt(0) == "00:00:00,000"
 
 
+@pytest.mark.parametrize("time, ass, srt", [
+    (-0.1, "0:00:00.00", "00:00:00,000"),
+    (0.9999, "0:00:01.00", "00:00:01,000"),
+    (59.9944, "0:00:59.99", "00:00:59,994"),
+    (59.9994, "0:01:00.00", "00:00:59,999"),
+    (59.9999, "0:01:00.00", "00:01:00,000"),
+    (3599.9999, "1:00:00.00", "01:00:00,000"),
+])
+def test_timestamp_rounding_carries(time, ass, srt):
+    assert _fmt(time) == ass
+    assert _fmt_srt(time) == srt
+
+
+def test_caption_events_carry_rounded_start_and_end():
+    words = [{"word": "Hi", "start": 59.9999, "end": 60.9999}]
+    assert "Dialogue: 0,0:01:00.00,0:01:01.00,Default" in build_ass(words)
+    assert "00:01:00,000 --> 00:01:01,000" in build_srt(words)
+
+
 def test_esc_strips_ass_control_chars():
     assert _esc("a{b}c\\d") == "abcd"
     assert _esc("plain") == "plain"
