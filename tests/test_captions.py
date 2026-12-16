@@ -7,6 +7,7 @@ ASS output on purpose, regenerate them with:
 and review the diff before committing.
 """
 
+import json
 from pathlib import Path
 
 import pytest
@@ -21,6 +22,7 @@ from reel_captions_ass import (
     write_captions,
 )
 from reel_captions_ass.captions import _esc, _fmt, _fmt_srt
+from reel_captions_ass.__main__ import main
 
 SAMPLE = [
     {"word": "Hello", "start": 0.0, "end": 0.4},
@@ -132,9 +134,6 @@ def test_check_caption():
 
 
 def test_cli_quiet_still_writes_identical_caption_files(tmp_path, capsys):
-    import json
-    from reel_captions_ass.__main__ import main
-
     words = tmp_path / "words.json"
     words.write_text(json.dumps(SAMPLE), encoding="utf-8")
     normal = tmp_path / "normal"
@@ -146,3 +145,17 @@ def test_cli_quiet_still_writes_identical_caption_files(tmp_path, capsys):
     assert (out, err) == ("", "")
     for filename in ("captions.ass", "captions.srt"):
         assert (quiet / filename).read_bytes() == (normal / filename).read_bytes()
+
+
+def test_cli_words_per_line_sets_caption_group_size(tmp_path):
+    words = tmp_path / "words.json"
+    words.write_text(json.dumps(SAMPLE), encoding="utf-8")
+    output = tmp_path / "out"
+
+    assert main([str(words), "--out", str(output), "--words-per-line", "5"]) == 0
+
+    srt = (output / "captions.srt").read_text(encoding="utf-8")
+    assert srt.startswith("1\n00:00:00,000 --> 00:00:01,300\nHello world this is a\n")
+    assert "\nreel.\n\n3\n" in srt
+    ass = (output / "captions.ass").read_text(encoding="utf-8")
+    assert "Dialogue: 0,0:00:00.00,0:00:01.30,Default" in ass
