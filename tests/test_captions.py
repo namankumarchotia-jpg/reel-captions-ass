@@ -108,6 +108,13 @@ def test_build_srt():
     assert srt.count("-->") == 3
 
 
+def test_build_srt_preserves_braces_and_backslashes():
+    text = r"a{b}c\example"
+    words = [{"word": text, "start": 0, "end": 0.5}]
+
+    assert build_srt(words) == f"1\n00:00:00,000 --> 00:00:00,500\n{text}\n"
+
+
 def test_write_captions(tmp_path):
     result = write_captions(SAMPLE, tmp_path, style="clean", stem="cap")
     assert result["events"] == 3
