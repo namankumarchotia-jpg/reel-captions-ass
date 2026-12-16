@@ -17,6 +17,7 @@ Styles (see :mod:`reel_captions_ass.styles` for descriptions):
 - ``clean`` — small white, no highlight, calm
 - ``dead-deeds`` — short phrases, no karaoke highlight, on-screen
   text only (not a transcript)
+- ``neon`` — bold white captions with a bright green karaoke highlight
 """
 
 import subprocess
@@ -38,6 +39,9 @@ STYLES = {
     "dead-deeds": {"font": "DejaVu Sans", "size": 72, "primary": "&H00FFFFFF",
                    "highlight": "&H00FFFFFF", "outline": "&H00000000",
                    "back": "&H80000000", "bold": -1},
+    "neon": {"font": "DejaVu Sans", "size": 72, "primary": "&H00FFFFFF",
+             "highlight": "&H0014FF39", "outline": "&H00000000",
+             "back": "&H80000000", "bold": -1},
 }
 
 

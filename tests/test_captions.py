@@ -37,7 +37,7 @@ GOLDEN = Path(__file__).parent / "golden"
 
 
 def test_list_styles():
-    assert list_styles() == ["pop", "karaoke", "hormozi", "clean", "dead-deeds"]
+    assert list_styles() == ["pop", "karaoke", "hormozi", "clean", "dead-deeds", "neon"]
     assert describe_style("pop").startswith("Big white")
     assert describe_style("nope") is None
 

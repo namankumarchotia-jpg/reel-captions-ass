@@ -1,0 +1,15 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,DejaVu Sans,72,&H00FFFFFF,&H0014FF39,&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,4,0,2,60,60,300,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:01.00,Default,,0,0,0,,{\k40}Hello {\k40}world {\k20}this
+Dialogue: 0,0:00:01.00,0:00:01.70,Default,,0,0,0,,{\k20}is {\k10}a {\k40}reel.
+Dialogue: 0,0:00:01.70,0:00:02.30,Default,,0,0,0,,{\k30}Watch {\k30}it.

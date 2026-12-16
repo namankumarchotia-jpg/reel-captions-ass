@@ -18,6 +18,7 @@ STYLE_DESCRIPTIONS = {
     "clean": "Small white, no highlight. Calm and unobtrusive.",
     "dead-deeds": "Short phrases, no karaoke highlight. On-screen text only, "
                    "not a transcript — one short phrase per cut.",
+    "neon": "Bold white captions with a bright green highlight on the spoken word.",
 }
 
 EDIT_PRESETS = {
